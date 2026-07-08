@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<!-- 下面这个网址的作用告诉编辑其我使用的是xacro -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:include filename="$(find car_pkg)/urdf/robot/common_inertia.xacro" />
+    <xacro:macro name="caster_link" params="caster_name xyz" >
+        <!-- 轮子部分 -->
+        <link name="${caster_name}_link">
+            <!-- 部件外观的描述 -->
+            <visual>
+                <!-- 沿着自己几何中心的偏移量和旋转量 -->、
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <!-- 几何形状 -->
+                <geometry>     
+                    <sphere radius="0.025" />
+                </geometry>
+                <!-- 材料 -->
+                <material name="pink">
+                    <color rgba="1 0.75 0.8 0.8" />
+                </material>
+            </visual>
+            <collision>
+                <!-- 沿着自己几何中心的偏移量和旋转量 -->、
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <!-- 几何形状 -->
+                <geometry>     
+                    <sphere radius="0.025" />
+                </geometry>
+                <!-- 材料 -->
+                <material name="pink">
+                    <color rgba="1 0.75 0.8 0.8" />
+                </material>
+            </collision>
+            <xacro:sphere_inertia m="0.05" r="0.025" />
+        </link>
+
+        <joint name="${caster_name}_joint" type="fixed">
+            <origin xyz="${xyz}" rpy="0 0 0" />
+            <parent link="base_link" />
+            <child link="${caster_name}_link" />
+        </joint>
+
+        <!-- gazebo标签在gazebo中配置属性 -->
+        <gazebo reference="${caster_name}_link">
+            <mu1>0.0</mu1>
+            <mu2>0.0</mu2>
+            <kp>1000000000.0</kp>
+            <kd>1.0</kd>      
+        </gazebo>
+
+    </xacro:macro>
+
+    
+
+</robot>

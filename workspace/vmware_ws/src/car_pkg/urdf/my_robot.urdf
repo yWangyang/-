@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<robot name="my_robot">
+    <!-- 身体部分 -->
+    <link name="base_link">
+        <!-- 不部件外观的描述 -->
+        <visual>
+            <!-- 沿着自己几何中心的偏移量和旋转量 -->、
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <!-- 几何形状 -->
+            <geometry>
+                <cylinder radius="0.10" length="0.12"/>
+                <!-- <box size="0.5 0.5 0.2" /> -->
+            </geometry>
+            <!-- 材料 -->
+            <material name="blue">
+                <color rgba="0 0 1 0.5" />
+            </material>
+        </visual>
+    </link>
+
+    <!-- IMU部分 -->
+    <link name="imu_link">
+        <!-- 部件外观的描述 -->
+        <visual>
+            <!-- 沿着自己几何中心的偏移量和旋转量 -->、
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <!-- 几何形状 -->
+            <geometry>
+                
+                <box size="0.02 0.02 0.02" />
+            </geometry>
+            <!-- 材料 -->
+            <material name="white">
+                <color rgba="1 1 1 0.5" />
+            </material>
+        </visual>
+    </link>
+
+    <joint name="imu_joint" type="fixed">
+        <origin xyz="0 0 0.03" rpy="0 0 0" />
+        <parent link="base_link" />
+        <child link="imu_link" />
+    </joint>
+
+
+
+</robot>

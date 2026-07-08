@@ -1,0 +1,7 @@
+# 全局过滤所有名为 build、install、log 的文件夹
+**/build/
+**/install/
+**/log/
+# 如果你使用的是 Python 节点，还可以顺便过滤掉编译缓存
+**/__pycache__/
+**.pycworkspace/tts_model.tar.gz 

@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<!-- 下面这个网址的作用告诉编辑其我使用的是xacro -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="my_robot">
+    <!-- 引入身体部分 -->
+    <xacro:include filename="$(find car_pkg)/urdf/robot/base.urdf.xacro" />
+    <!-- 引入激光雷达部分 -->
+    <xacro:include filename="$(find car_pkg)/urdf/robot/sensor/laser.urdf.xacro" />
+    <!-- 引入IMU部分 -->
+    <xacro:include filename="$(find car_pkg)/urdf/robot/sensor/imu.urdf.xacro" />
+    <!-- 引入相机部分 -->
+    <xacro:include filename="$(find car_pkg)/urdf/robot/sensor/camera.urdf.xacro" />
+    <!-- 引入轮子部分 -->
+    <xacro:include filename="$(find car_pkg)/urdf/robot/actuator/wheel.urdf.xacro" />
+    <!-- 引入万向轮部分 -->
+    <xacro:include filename="$(find car_pkg)/urdf/robot/actuator/caster.urdf.xacro" />
+
+    <!-- 引入gazebo插件 -->
+    <!-- <xacro:include filename="$(find car_pkg)/urdf/robot/plugins/gazebo_control_plugin.xacro" />
+    <xacro:include filename="$(find car_pkg)/urdf/robot/plugins/gazebo_sensor_plugin.xacro" /> -->
+
+    <!-- 引入ros2_control插件 -->
+    <!-- <xacro:include filename="$(find car_pkg)/urdf/robot/first_robot.ros_control.xacro" /> -->
+    <!-- 目前不用ros2control插件 -->
+
+    <!-- 使用宏定义来实例化身体部分 -->
+    <xacro:base_xacro length="0.12" radius="0.17" />
+    <!-- 使用宏定义来实例化激光雷达部分 -->
+    <xacro:laser_link xyz="0.0 0.0 0.13" />
+    <!-- 使用宏定义来实例化IMU部分 -->
+    <xacro:imu_link xyz="0.0 0.0 0.10" />
+    <!-- 使用宏定义来实例化相机部分 -->
+    <xacro:camera_link xyz="0.10 0.0 0.075" />
+    <!-- 使用宏定义来实例化轮子部分 -->
+    <xacro:wheel_link wheel_name="left_wheel" xyz="0.0 0.14 -0.06" />
+    <xacro:wheel_link wheel_name="right_wheel" xyz="0.0 -0.14 -0.06" />
+    <!-- 使用宏定义来实例化万向轮部分 -->
+    <xacro:caster_link caster_name="front" xyz="0.125 0.0 -0.066" />
+    <xacro:caster_link caster_name="back" xyz="-0.125 0.0 -0.066" />
+
+    <!-- <xacro:gazebo_control_plugin/> -->
+    <!-- <xacro:gazebo_sensor_plugin />
+    <xacro:robot_ros2_control /> -->
+</robot>

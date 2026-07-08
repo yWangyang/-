@@ -1,0 +1,56 @@
+<?xml version="1.0" ?>
+<!-- 下面这个网址的作用告诉编辑其我使用的是xacro -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:include filename="$(find car_pkg)/urdf/robot/common_inertia.xacro" />
+    <xacro:macro name="camera_link" params="xyz" >
+        <!-- 相机部分 -->
+        <link name="camera_link">
+            <!-- 部件外观的描述 -->
+            <visual>
+                <!-- 沿着自己几何中心的偏移量和旋转量 -->、
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <!-- 几何形状 -->
+                <geometry>
+                    
+                    <box size="0.02 0.10 0.02" />
+                </geometry>
+                <!-- 材料 -->
+                <material name="white">
+                    <color rgba="1 1 1 0.5" />
+                </material>
+            </visual>
+            <collision>
+                <!-- 沿着自己几何中心的偏移量和旋转量 -->、
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <!-- 几何形状 -->
+                <geometry>
+                    
+                    <box size="0.02 0.10 0.02" />
+                </geometry>
+                <!-- 材料 -->
+                <material name="white">
+                    <color rgba="1 1 1 0.5" />
+                </material>
+                <xacro:box_inertia m="0.1" w="0.02" h="0.10" d="0.02"/>
+            </collision> 
+        </link>
+
+        <!-- 添加虚拟链接 -->
+        <link name="camera_optical_link"></link>
+
+
+        <joint name="camera_joint" type="fixed">
+            <origin xyz="${xyz}" rpy="0 0 0" />
+            <parent link="base_link" />
+            <child link="camera_link" />
+        </joint>
+        <!-- 用于修正深度相机 -->
+        <joint name="camera_optical_joint" type="fixed">
+            <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}" />
+            <parent link="camera_link" />
+            <child link="camera_optical_link" />
+        </joint>
+
+
+    </xacro:macro>
+</robot>

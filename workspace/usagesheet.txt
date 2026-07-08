@@ -1,0 +1,32 @@
+语音识别
+->启动命令
+->source /opt/tros/humble/setup.bash
+->source /root/ros2/workspace/sensevoice_ros2/install/setup.bash
+->ros2 launch /root/ros2/workspace/sensevoice_ros2/launch/sensevoice_ros2.launch.py publish_full_text:=1
+->全量文本回显
+->ros2 topic echo --field data /asr_text
+->命令词回显
+->ros2 topic echo /audio_smart
+
+语音生成
+->启动命令
+->source /opt/tros/humble/setup.bash
+->export GLOG_minloglevel=1
+->ros2 run hobot_tts hobot_tts --ros-args -p playback_device:="plughw:0,0"
+->生成命令
+->source /opt/tros/humble/setup.bash
+->ros2 topic pub --once /tts_text std_msgs/msg/String "{data: '你好，X5'}"
+
+建图导航
+->RDK X5
+->cd ros2/workspace/raspberrypi_ws
+->. install/setup.bash
+->os2 launch car_pkg car_base.launch.py
+->cd root/ros2/workspace/vmware_ws
+->. install/setup.bash
+->ros2 launch car_pkg real_car_mapping.launch.py
+-->或
+->ros2 launch car_pkg real_car_nav.launch.py
+->电脑
+->ros2 run teleop_twist_keyboard teleop_twist_keyboard
+->rviz2

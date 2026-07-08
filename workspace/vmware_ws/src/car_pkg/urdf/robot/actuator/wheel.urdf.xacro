@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<!-- 下面这个网址的作用告诉编辑其我使用的是xacro -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:include filename="$(find car_pkg)/urdf/robot/common_inertia.xacro" />
+    <xacro:macro name="wheel_link" params="wheel_name xyz" >
+        <!-- 轮子部分 -->
+        <link name="${wheel_name}_link">
+            <!-- 部件外观的描述 -->
+            <visual>
+                <!-- 沿着自己几何中心的偏移量和旋转量 -->、
+                <origin xyz="0 0 0" rpy="1.57079 0 0" />
+                <!-- 几何形状 -->
+                <geometry>
+                    
+                    <cylinder radius="0.032" length="0.03" />
+                </geometry>
+                <!-- 材料 -->
+                <material name="pink">
+                    <color rgba="1 0.75 0.8 0.8" />
+                </material>
+            </visual>
+            <collision>
+                <!-- 沿着自己几何中心的偏移量和旋转量 -->、
+                <origin xyz="0 0 0" rpy="1.57079 0 0" />
+                <!-- 几何形状 -->
+                <geometry>
+                    
+                    <cylinder radius="0.032" length="0.03" />
+                </geometry>
+                <!-- 材料 -->
+                <material name="pink">
+                    <color rgba="1 0.75 0.8 0.8" />
+                </material>
+            </collision>
+            <xacro:cylinder_inertia m="0.05" r="0.032" h="0.03"/>
+        </link>
+
+        <!-- gazebo标签在gazebo中配置属性 -->
+        <gazebo reference="${wheel_name}_link">
+            <mu1>20.0</mu1>
+            <mu2>20.0</mu2>
+            <kp>1000000000.0</kp>
+            <kd>1.0</kd>      
+        </gazebo>
+
+        <joint name="${wheel_name}_joint" type="continuous">
+            <origin xyz="${xyz}" rpy="0 0 0" />
+            <parent link="base_link" />
+            <child link="${wheel_name}_link" />
+            <axis xyz="0.0 1.0 0.0"/>
+        </joint>
+    </xacro:macro>
+</robot>
